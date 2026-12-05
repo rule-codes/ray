@@ -15,7 +15,7 @@ extension Ray {
 
     public var direction: Displacement { line.direction }
 
-    public func point<Parameter: Magnitude::Scalar, Failure: Swift::Error>(
+    public func point<Parameter: Magnitude.Scalar, Failure: Swift::Error>(
         at parameter: Magnitude<Parameter>,
         using evaluate: (Point, Displacement, Parameter) throws(Failure) -> Point
     ) throws(Failure) -> Point {
