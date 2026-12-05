@@ -33,7 +33,7 @@ extension Ray: Sendable where Point: Sendable, Displacement: Sendable {}
 #endif
 
 extension Ray {
-    public init(origin: Point, direction: Displacement) throws(Line<Point, Displacement>.ValidationError) {
+    public init(origin: Point, direction: Displacement) throws(Line<Point, Displacement>.Error) {
         try self.init(line: Line(point: origin, direction: direction))
     }
 }

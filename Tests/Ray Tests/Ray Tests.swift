@@ -9,7 +9,7 @@ enum `Ray Tests` {}
 extension `Ray Tests` {
     @Suite struct `Ray parameterization contracts` {
         @Test func `Zero directions are rejected by the line owner`() {
-            #expect(throws: Line<Int, Int>.ValidationError.zeroDirection) {
+            #expect(throws: Line<Int, Int>.Error.zeroDirection) {
                 try Ray(origin: 1, direction: 0)
             }
         }
