@@ -1,6 +1,6 @@
 # ray
 
-Use this package when you need a half-line: a start point and a nonzero direction, evaluated only at non-negative parameters, over any point and displacement types you bring. Start from `Ray<Point, Displacement>`. For the infinite line in both directions, use `Line<Point, Displacement>` from swift-line, which every ray wraps and exposes as `Ray.line`. For a bounded piece between two points, use Segment from swift-segment.
+Use this package when you need a half-line: a start point and a nonzero direction, evaluated only at non-negative parameters, over any point and displacement types you bring. Start from `Ray<Point, Displacement>`. For the infinite line in both directions, use `Line<Point, Displacement>` from line, which every ray wraps and exposes as `Ray.line`. For a bounded piece between two points, use Segment from segment.
 
 ## Laws
 
