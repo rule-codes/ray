@@ -1,7 +1,7 @@
 public import Line
 public import Magnitude
 
-public struct Ray<Point, Displacement: AdditiveArithmetic> {
+@frozen public struct Ray<Point, Displacement: AdditiveArithmetic> {
     public var line: Line<Point, Displacement>
 
     public init(line: Line<Point, Displacement>) { self.line = line }
@@ -20,6 +20,14 @@ extension Ray {
         using evaluate: (Point, Displacement, Parameter) throws(Failure) -> Point
     ) throws(Failure) -> Point {
         try line.point(at: parameter.value, using: evaluate)
+    }
+}
+
+extension Ray {
+    public func map<Result, Failure: Swift::Error>(
+        _ transform: (Point) throws(Failure) -> Result
+    ) throws(Failure) -> Ray<Result, Displacement> {
+        Ray<Result, Displacement>(line: try line.map(transform))
     }
 }
 
