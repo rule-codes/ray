@@ -36,6 +36,27 @@ extension `Ray Tests` {
             #expect(line.point == "start")
         }
 
+        @Test func `Assigning the line replaces the direction along with the origin`() throws {
+            var ray = try Ray(origin: 1, direction: 2)
+            ray.line = try Line(point: 5, direction: -3)
+            #expect(ray.origin == 5)
+            #expect(ray.direction == -3)
+        }
+
+        @Test func `Evaluation hands the origin, direction and parameter to the closure unchanged`() throws {
+            let ray = try Ray(origin: 0.5, direction: 4.0)
+            let parameter = try Magnitude(validating: 2.5)
+            var received: (Double, Double, Double)?
+            let point = ray.point(at: parameter) { p, d, t in
+                received = (p, d, t)
+                return -1
+            }
+            #expect(point == -1)
+            #expect(received?.0 == 0.5)
+            #expect(received?.1 == 4.0)
+            #expect(received?.2 == 2.5)
+        }
+
         @Test func `Tagged three dimensional origins remain tagged`() throws {
             enum World {}
             typealias Position = Tagged<World, Point<3, Int>>
@@ -72,6 +93,13 @@ extension `Ray Tests` {
             let decoded = try JSONDecoder().decode(Ray<DecodeOnly, Int>.self, from: data)
             #expect(decoded.origin.value == 7)
             #expect(decoded.direction == -2)
+        }
+
+        @Test func `Encoding nests the line under the key line`() throws {
+            let ray = try Ray(origin: 2, direction: 3)
+            let object = try JSONSerialization.jsonObject(with: JSONEncoder().encode(ray)) as? [String: Any]
+            #expect(object.map { Array($0.keys) } == ["line"])
+            #expect(object?["line"] is [String: Any])
         }
 
         @Test func `Coding preserves the line invariant`() throws {
